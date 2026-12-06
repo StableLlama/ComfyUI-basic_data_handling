@@ -259,6 +259,21 @@ def test_list_create_from_string():
     assert node.create_list() == ([],)
 
 
+def test_list_create_from_copied_node():
+    # Issue #68: copying a node keeps all its inputs but loses the links, so the
+    # extra unconnected inputs must not become empty items of the list.
+    assert ListCreate().create_list(item_0=1, item_1="", item_2="", item_3="") == ([1],)
+    assert ListCreateFromBoolean().create_list(item_0=True, item_1="", item_2="", item_3="") == ([True],)
+    assert ListCreateFromFloat().create_list(item_0=1.5, item_1="", item_2="", item_3="") == ([1.5],)
+    assert ListCreateFromInt().create_list(item_0=7, item_1="", item_2="", item_3="") == ([7],)
+    assert ListCreateFromString().create_list(item_0="a", item_1="", item_2="", item_3="") == (["a"],)
+
+
+def test_list_create_keeps_interior_empty_string():
+    node = ListCreate()
+    assert node.create_list(item_0="a", item_1="", item_2="b", item_3="") == (["a", "", "b"],)
+
+
 def test_list_create_from_json_string():
     node = ListCreateFromJSONString()
     # Multiline JSON array

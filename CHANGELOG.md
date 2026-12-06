@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.2.2] - 2026-12-06
+
+Fixed:
+- Copying and pasting a dynamic "create" node (e.g. "create Data List") kept all
+  of the original's inputs, but unconnected. The empty inputs reached the node as
+  `""` and ended up as items of the LIST, Data List or SET: string items were
+  empty, and the float and int variants failed with a conversion error. Pasted
+  nodes are now trimmed to a single empty input, as already happened when a link
+  is removed. In addition the create nodes ignore trailing empty inputs, which
+  also protects workflows that were saved with such a node.
+
 ## [2.2.1] - 2026-11-03
 
 Fixed:

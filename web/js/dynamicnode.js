@@ -555,6 +555,19 @@ app.registerExtension({
             return originalReturn;
         };
 
+        const onGraphConfigured = nodeType.prototype.onGraphConfigured;
+        nodeType.prototype.onGraphConfigured = function () {
+            const originalReturn = onGraphConfigured?.apply(this, arguments);
+            // Pasting a node or loading a workflow can leave several unconnected
+            // dynamic inputs behind: copying keeps every slot but drops the links,
+            // and no connection change fires to clean them up. Without this the
+            // extra slots reach the backend as empty items (see issue #68).
+            // This hook runs after all links are restored, so connected inputs are
+            // never trimmed; unconnected ones collapse to a single empty item.
+            handleEmptyDynamicInput.call(this);
+            return originalReturn;
+        };
+
         const onRemoved = nodeType.prototype.onRemoved;
         nodeType.prototype.onRemoved = function () {
             if(!isProcessingConnection){

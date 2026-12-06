@@ -17,7 +17,7 @@ except:
     ComfyNodeABC = object
 
 from ._dynamic_input import ContainsDynamicDict
-from ._value_utils import as_bool, is_empty_entry
+from ._value_utils import as_bool, dynamic_input_values, is_empty_entry
 
 INT_MAX = 2**15 - 1  # the computer can do more but be nice to the eyes
 
@@ -55,7 +55,7 @@ class ListCreate(ComfyNodeABC):
     FUNCTION = "create_list"
 
     def create_list(self, **kwargs: list[Any]) -> tuple[list[Any]]:
-        values = list(kwargs.values())[:-1]
+        values = dynamic_input_values(kwargs)
         return (values,)
 
 
@@ -92,7 +92,7 @@ class ListCreateFromBoolean(ComfyNodeABC):
     FUNCTION = "create_list"
 
     def create_list(self, **kwargs: list[Any]) -> tuple[list[Any]]:
-        values = [bool(value) for value in list(kwargs.values())[:-1]]
+        values = [bool(value) for value in dynamic_input_values(kwargs)]
         return (values,)
 
 
@@ -129,7 +129,7 @@ class ListCreateFromFloat(ComfyNodeABC):
     FUNCTION = "create_list"
 
     def create_list(self, **kwargs: list[Any]) -> tuple[list[Any]]:
-        values = [float(value) for value in list(kwargs.values())[:-1]]
+        values = [float(value) for value in dynamic_input_values(kwargs)]
         return (values,)
 
 
@@ -166,7 +166,7 @@ class ListCreateFromInt(ComfyNodeABC):
     FUNCTION = "create_list"
 
     def create_list(self, **kwargs: list[Any]) -> tuple[list[Any]]:
-        values = [int(value) for value in list(kwargs.values())[:-1]]
+        values = [int(value) for value in dynamic_input_values(kwargs)]
         return (values,)
 
 
@@ -199,7 +199,7 @@ class ListCreateFromString(ComfyNodeABC):
     FUNCTION = "create_list"
 
     def create_list(self, **kwargs: list[Any]) -> tuple[list[Any]]:
-        values = [str(value) for value in list(kwargs.values())[:-1]]
+        values = [str(value) for value in dynamic_input_values(kwargs)]
         return (values,)
 
 

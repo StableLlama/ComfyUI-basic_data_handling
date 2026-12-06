@@ -303,6 +303,24 @@ def test_list_create():
     assert node.create_list(item_0="") == ([],)
 
 
+def test_create_from_copied_node():
+    # Issue #68: copying a node keeps all its inputs but loses the links, so the
+    # extra unconnected inputs must not become empty items of the data list.
+    assert DataListCreate().create_list(item_0=1, item_1="", item_2="", item_3="") == ([1],)
+    assert DataListListCreate().create_list(item_0=[1], item_1="", item_2="", item_3="") == ([[1]],)
+    # ``INPUT_IS_LIST`` nodes receive widget values wrapped in a list.
+    assert DataListListCreate().create_list(item_0=[1], item_1=[""], item_2=[""], item_3=[""]) == ([[1]],)
+    assert DataListCreateFromBoolean().create_list(item_0=True, item_1="", item_2="", item_3="") == ([True],)
+    assert DataListCreateFromFloat().create_list(item_0=1.5, item_1="", item_2="", item_3="") == ([1.5],)
+    assert DataListCreateFromInt().create_list(item_0=7, item_1="", item_2="", item_3="") == ([7],)
+    assert DataListCreateFromString().create_list(item_0="a", item_1="", item_2="", item_3="") == (["a"],)
+
+
+def test_create_keeps_interior_empty_string():
+    node = DataListCreate()
+    assert node.create_list(item_0="a", item_1="", item_2="b", item_3="") == (["a", "", "b"],)
+
+
 def test_pop_random():
     node = DataListPopRandom()
     result_list, item = node.pop_random_element(list=[1])

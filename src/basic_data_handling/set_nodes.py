@@ -16,6 +16,7 @@ except:
     ComfyNodeABC = object
 
 from ._dynamic_input import ContainsDynamicDict
+from ._value_utils import dynamic_input_values
 
 
 def _empty_set() -> set:
@@ -56,7 +57,7 @@ class SetCreate(ComfyNodeABC):
     FUNCTION = "create_set"
 
     def create_set(self, **kwargs: list[Any]) -> tuple[set[Any]]:
-        values = list(kwargs.values())[:-1]
+        values = dynamic_input_values(kwargs)
         return (set(values),)
 
 
@@ -93,7 +94,7 @@ class SetCreateFromBoolean(ComfyNodeABC):
     FUNCTION = "create_set"
 
     def create_set(self, **kwargs: list[Any]) -> tuple[set[Any]]:
-        values = [bool(value) for value in list(kwargs.values())[:-1]]
+        values = [bool(value) for value in dynamic_input_values(kwargs)]
         return (set(values),)
 
 
@@ -130,7 +131,7 @@ class SetCreateFromFloat(ComfyNodeABC):
     FUNCTION = "create_set"
 
     def create_set(self, **kwargs: list[Any]) -> tuple[set[Any]]:
-        values = [float(value) for value in list(kwargs.values())[:-1]]
+        values = [float(value) for value in dynamic_input_values(kwargs)]
         return (set(values),)
 
 
@@ -167,7 +168,7 @@ class SetCreateFromInt(ComfyNodeABC):
     FUNCTION = "create_set"
 
     def create_set(self, **kwargs: list[Any]) -> tuple[set[Any]]:
-        values = [int(value) for value in list(kwargs.values())[:-1]]
+        values = [int(value) for value in dynamic_input_values(kwargs)]
         return (set(values),)
 
 
@@ -204,7 +205,7 @@ class SetCreateFromString(ComfyNodeABC):
     FUNCTION = "create_set"
 
     def create_set(self, **kwargs: list[Any]) -> tuple[set[Any]]:
-        values = [str(value) for value in list(kwargs.values())[:-1]]
+        values = [str(value) for value in dynamic_input_values(kwargs)]
         return (set(values),)
 
 

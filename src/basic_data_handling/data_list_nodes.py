@@ -16,7 +16,7 @@ except:
     ComfyNodeABC = object
 
 from ._dynamic_input import ContainsDynamicDict
-from ._value_utils import as_bool, is_empty_entry
+from ._value_utils import as_bool, dynamic_input_values, is_empty_entry
 
 INT_MAX = 2**15 - 1  # the computer can do more but be nice to the eyes
 
@@ -55,7 +55,7 @@ class DataListCreate(ComfyNodeABC):
     OUTPUT_IS_LIST = (True,)
 
     def create_list(self, **kwargs: list[Any]) -> tuple[list]:
-        values = list(kwargs.values())[:-1]
+        values = dynamic_input_values(kwargs)
         return (values,)
 
 
@@ -96,7 +96,7 @@ class DataListListCreate(ComfyNodeABC):
     INPUT_IS_LIST = True
 
     def create_list(self, **kwargs: list[Any]) -> tuple[list]:
-        values = list(kwargs.values())[:-1]
+        values = dynamic_input_values(kwargs)
         return (values,)
 
 
@@ -134,7 +134,7 @@ class DataListCreateFromBoolean(ComfyNodeABC):
     OUTPUT_IS_LIST = (True,)
 
     def create_list(self, **kwargs: list[Any]) -> tuple[list]:
-        values = [bool(value) for value in list(kwargs.values())[:-1]]
+        values = [bool(value) for value in dynamic_input_values(kwargs)]
         return (values,)
 
 
@@ -172,7 +172,7 @@ class DataListCreateFromFloat(ComfyNodeABC):
     OUTPUT_IS_LIST = (True,)
 
     def create_list(self, **kwargs: list[Any]) -> tuple[list]:
-        values = [float(value) for value in list(kwargs.values())[:-1]]
+        values = [float(value) for value in dynamic_input_values(kwargs)]
         return (values,)
 
 
@@ -210,7 +210,7 @@ class DataListCreateFromInt(ComfyNodeABC):
     OUTPUT_IS_LIST = (True,)
 
     def create_list(self, **kwargs: list[Any]) -> tuple[list]:
-        values = [int(value) for value in list(kwargs.values())[:-1]]
+        values = [int(value) for value in dynamic_input_values(kwargs)]
         return (values,)
 
 
@@ -248,7 +248,7 @@ class DataListCreateFromString(ComfyNodeABC):
     OUTPUT_IS_LIST = (True,)
 
     def create_list(self, **kwargs: list[Any]) -> tuple[list[Any]]:
-        values = [str(value) for value in list(kwargs.values())[:-1]]
+        values = [str(value) for value in dynamic_input_values(kwargs)]
         return (values,)
 
 

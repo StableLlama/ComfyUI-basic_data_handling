@@ -77,6 +77,16 @@ def test_set_create_from_boolean():
     assert node.create_set(item_0=1, item_1=0, item_2="") == ({True, False},)
 
 
+def test_set_create_from_copied_node():
+    # Issue #68: copying a node keeps all its inputs but loses the links, so the
+    # extra unconnected inputs must not become empty items of the set.
+    assert SetCreate().create_set(item_0=1, item_1="", item_2="", item_3="") == ({1},)
+    assert SetCreateFromBoolean().create_set(item_0=True, item_1="", item_2="", item_3="") == ({True},)
+    assert SetCreateFromFloat().create_set(item_0=1.5, item_1="", item_2="", item_3="") == ({1.5},)
+    assert SetCreateFromInt().create_set(item_0=7, item_1="", item_2="", item_3="") == ({7},)
+    assert SetCreateFromString().create_set(item_0="a", item_1="", item_2="", item_3="") == ({"a"},)
+
+
 def test_set_add():
     node = SetAdd()
     assert node.add({1, 2}, 3) == ({1, 2, 3},)
